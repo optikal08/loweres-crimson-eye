@@ -19,5 +19,8 @@
 <entry name="BlinkInterval" type="Int"><default>5</default></entry>
 <entry name="BlinkDuration" type="Int"><default>240</default></entry>
 <entry name="BlinkRandom" type="Bool"><default>true</default></entry>
+    <entry name="ClickBlink" type="Bool">
+        <default>true</default>
+    </entry>
 </group>
 </kcfg>

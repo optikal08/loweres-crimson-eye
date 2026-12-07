@@ -14,6 +14,8 @@ WallpaperItem {
     readonly property bool optGlitch: wallpaper.configuration.Glitch === undefined ? true : wallpaper.configuration.Glitch
     readonly property bool optCrt: wallpaper.configuration.Crt === undefined ? true : wallpaper.configuration.Crt
     readonly property bool optSignature: wallpaper.configuration.Signature === undefined ? true : wallpaper.configuration.Signature
+    readonly property bool optClickBlink: wallpaper.configuration.ClickBlink !== false
+    property string lastClick: ""
     property real elapsed: 0.0
     property vector2d pointer: Qt.vector2d(0.5, 0.5)
     property real yaw: 0.0
@@ -125,7 +127,7 @@ WallpaperItem {
         property real uYaw: root.yaw
         property real uPitch: root.pitch
         property real uPupil: root.pupil
-        property real uLid: root.optBlink ? root.lidOpen : 0.72
+        property real uLid: (root.optBlink || root.optClickBlink) ? root.lidOpen : 0.72
         property real uThreat: root.threat
         property real uGlitch: root.optGlitch ? root.glitch : -1.0
         property real uEyeScale: root.optEyeSize / 100
@@ -190,6 +192,14 @@ WallpaperItem {
         path: "/Cursor"
         iface: "org.loweres.CrimsonCursor"
         onPropertiesChanged: function(interfaceName, changedProperties, invalidatedProperties) {
+            if (changedProperties.Click !== undefined) {
+                var click = String(changedProperties.Click)
+                if (click !== root.lastClick) {
+                    root.lastClick = click
+                    if (root.optClickBlink && root.blinkTime < 0)
+                        root.blinkTime = 0.0
+                }
+            }
             if (root.optTracking && changedProperties.Position !== undefined)
                 root.applyGlobalCursor(changedProperties.Position)
         }
@@ -211,9 +221,10 @@ WallpaperItem {
         hoverEnabled: false
         acceptedButtons: Qt.LeftButton
         onPressed: function(mouse) {
+            
             root.clickPulse = 1.0;
             root.glitch = 0.85;
-            if (root.optBlink) root.blinkTime = 0.0;
+            
             mouse.accepted = false;
         }
 

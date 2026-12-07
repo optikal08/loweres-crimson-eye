@@ -61,3 +61,28 @@ Crimson Eye modifications: Loweres (optikal08)
 ## License
 
 MIT. See LICENSE.
+
+## Version 1.4.0
+
+- Independent automatic and click-triggered blinking.
+- Desktop-only left mouse click detection.
+- Configurable blink duration and interval.
+- Automatic detection of compatible mouse devices.
+- KWin window geometry filtering.
+
+### Arch Linux dependencies
+
+    sudo pacman -S --needed python-dbus python-gobject python-evdev
+
+Click detection requires read access to compatible mouse devices.
+Running the bridge as root is not recommended.
+
+### Known limitations
+
+- Desktop icons and widgets may trigger blinking.
+- Window filtering is based on window geometry.
+- Multiple virtual desktops require further testing.
+
+## Windows edition
+
+The Windows edition is currently under development.
