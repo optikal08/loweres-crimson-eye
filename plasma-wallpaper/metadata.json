@@ -1,0 +1,18 @@
+{
+    "KPackageStructure": "Plasma/Wallpaper",
+    "KPlugin": {
+        "Id": "com.loweres.crimsoneye",
+        "Name": "Loweres Crimson Eye",
+        "Description": "Animated Crimson ASCII Eye",
+        "Icon": "preferences-desktop-wallpaper",
+        "License": "MIT",
+        "Version": "1.3.0",
+        "Website": "https://github.com/excepterr/asciieye",
+        "Authors": [
+            {
+                "Name": "excepterr"
+            }
+        ]
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}
